@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lsof-rs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 0.8rem; overflow-x: auto; border-radius: 4px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .badges img { height: 20px; vertical-align: middle; margin: 2px; border-radius: 0; }
+  table { border-collapse: collapse; }
+  td { padding: 4px; vertical-align: top; }
+  h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>lsof-rs</h1>
+<p class="badges">
+<a href="https://github.com/rangertaha/lsof-rs/actions/workflows/release.yml"><img src="https://github.com/rangertaha/lsof-rs/actions/workflows/release.yml/badge.svg" alt="Build"></a>
+<a href="https://rangertaha.github.io/lsof-rs/"><img src="https://img.shields.io/endpoint?url=https://rangertaha.github.io/lsof-rs/coverage.json" alt="Coverage"></a>
+<a href="https://github.com/rangertaha/lsof-rs/releases/latest"><img src="https://img.shields.io/github/v/release/rangertaha/lsof-rs" alt="Release"></a>
+<a href="https://crates.io/crates/lsof-rs"><img src="https://img.shields.io/crates/v/lsof-rs.svg" alt="crates.io"></a>
+<a href="https://rangertaha.github.io/lsof-rs/"><img src="https://img.shields.io/badge/docs-site-blue.svg" alt="Docs"></a>
+<a href="https://github.com/rangertaha/lsof-rs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"></a>
+<a href="https://deps.rs/repo/github/rangertaha/lsof-rs"><img src="https://deps.rs/repo/github/rangertaha/lsof-rs/status.svg" alt="Dependencies"></a>
+<a href="https://github.com/rangertaha/lsof-rs/releases"><img src="https://img.shields.io/github/downloads/rangertaha/lsof-rs/total" alt="Downloads"></a>
+<a href="https://github.com/rangertaha/lsof-rs/stargazers"><img src="https://img.shields.io/github/stars/rangertaha/lsof-rs" alt="Stars"></a>
+</p>
+
+<p>Lists the open files of Linux processes: regular files, directories,
+devices, pipes, anonymous inodes, memory-mapped files and IPv4, IPv6, unix and
+netlink sockets. It reads /proc directly, takes the common lsof options and
+prints lsof's columns, field output for scripts or JSON.</p>
+
+<img src="images/lsof-rs.png" alt="lsof-rs listing the files of a process">
+
+<h2>Install</h2>
+<p>From the <a href="https://github.com/rangertaha/lsof-rs/releases">Releases</a> page, for x86_64 or aarch64 (static binaries):</p>
+<pre>sudo dpkg -i lsof-rs_0.1.0-1_amd64.deb      # or _arm64.deb
+sudo rpm -i lsof-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm</pre>
+<p>From crates.io or source:</p>
+<pre>cargo install lsof-rs
+# or
+git clone https://github.com/rangertaha/lsof-rs &amp;&amp; cd lsof-rs &amp;&amp; cargo build --release</pre>
+
+<h2>Usage</h2>
+<pre>$ lsof-rs -l -i :8080
+COMMAND     PID     USER FD   TYPE   DEVICE SIZE/OFF NODE NAME
+python3 1381253     1000 5u  IPv4 72786757      0t0  TCP localhost:http-alt (LISTEN)
+python3 1381253     1000 6u  IPv4 72786758      0t0  TCP localhost:40326-&gt;localhost:http-alt (ESTABLISHED)
+...
+
+$ lsof-rs -p 1234                     # every open file of a process
+$ lsof-rs -iTCP -sTCP:LISTEN          # listening TCP sockets
+$ lsof-rs -a -u 1000 -U               # unix sockets of one user
+$ lsof-rs +L1                         # files deleted while open
+$ lsof-rs -t /var/log/syslog          # PIDs that have a file open
+$ lsof-rs +D /tmp                     # files open below a directory
+$ lsof-rs -F pcfn -p 1234             # one field a line, for scripts
+$ lsof-rs --json -i                   # JSON</pre>
+<p>Selection options are ORed unless -a is given. The exit status is 0 when
+files were listed and every item asked for was found, 1 otherwise.</p>
+
+<h2>Compared with lsof</h2>
+<p>A clean-room reimplementation for Linux, written from the lsof man page,
+proc(5) and black-box comparison rather than lsof's source. On a test process
+holding files, sockets, a pipe and an eventfd, its output matches lsof 4.99.4
+in every case of the comparison script: the default columns, -n, -P, -l, -s,
+-o, -g, -R, -i, -U, -d, -c, -u, +L1, file names, +d, +D, -F and -t. It does
+not support -c /regex/, +E, -E, -N, +m or -Z, lists the tasks of the selected
+processes only with -K, and adds --json.</p>
+
+<p>Source, changelog and issues are on
+<a href="https://github.com/rangertaha/lsof-rs">GitHub</a>.</p>
+</body>
+</html>
