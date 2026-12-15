@@ -1,0 +1,7 @@
+pos:	0
+flags:	02
+mnt_id:	16
+ino:	1047
+tfd:        3 events:       19 data:                3  pos:0 ino:4 sdev:f
+tfd:        4 events:       19 data:                4  pos:0 ino:4 sdev:f
+tfd:        6 events:       19 data:                6  pos:0 ino:417 sdev:10
