@@ -1,0 +1,13 @@
+5612a0a00000-5612a0a02000 r--p 00000000 fe:01 13501410                   /usr/bin/sleep
+5612a0a02000-5612a0a06000 r-xp 00002000 fe:01 13501410                   /usr/bin/sleep
+5612a1c0e000-5612a1c2f000 rw-p 00000000 00:00 0                          [heap]
+7f2c1e000000-7f2c1e2ec000 r--p 00000000 fe:01 13549494                   /usr/lib/locale/locale-archive
+7f2c1e400000-7f2c1e428000 r--p 00000000 fe:01 13505526                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f2c1e428000-7f2c1e5ad000 r-xp 00028000 fe:01 13505526                   /usr/lib/x86_64-linux-gnu/libc.so.6
+7f2c1e600000-7f2c1e601000 r--p 00000000 00:29 4242                       /tmp/gone.so (deleted)
+7f2c1e700000-7f2c1e701000 rw-s 00000000 00:01 1065                       /memfd:shm (deleted)
+7f2c1e7a0000-7f2c1e7a4000 rw-p 00000000 00:00 0 
+7f2c1e7b0000-7f2c1e7b1000 rw-s 00000000 00:10 1047                       anon_inode:i915.gem
+7f2c1e7c0000-7f2c1e7c2000 r--p 00000000 fe:01 13505523                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffd5b3e0000-7ffd5b401000 rw-p 00000000 00:00 0                          [stack]
+7ffd5b5ee000-7ffd5b5f2000 r--p 00000000 00:00 0                          [vvar]
