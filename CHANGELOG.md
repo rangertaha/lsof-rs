@@ -32,5 +32,5 @@ All notable changes to this project are kept here. The format follows
 - Unit tests against saved /proc files, end-to-end tests against a child
   process holding known files, and a side-by-side comparison with lsof.
 
-[Unreleased]: https://github.com/rangertaha/lsof-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/lsof-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/lsof-rs/commits/main
+[0.1.0]: https://crates.io/crates/lsof-rs/0.1.0
