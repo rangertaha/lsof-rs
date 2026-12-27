@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/lsof-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/lsof-rs/actions/workflows/release.yml)
 [![Release](https://img.shields.io/github/v/release/rangertaha/lsof-rs)](https://github.com/rangertaha/lsof-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/lsof-rs.svg)](https://crates.io/crates/lsof-rs)
-[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/lsof-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/lsof-rs/status.svg)](https://deps.rs/repo/github/rangertaha/lsof-rs)
@@ -214,8 +214,8 @@ Other differences:
 
 ## Documentation
 
-The docs site at https://rangertaha.github.io/lsof-rs/ is published by the
-Pages workflow when it is run by hand. `lsof-rs -h` and the man page in
+The docs site is at
+https://rangertaha.github.io/lsof-rs/. `lsof-rs -h` and the man page in
 the packages list every option. See also
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
